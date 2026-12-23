@@ -1,0 +1,72 @@
+[
+{
+"model": "Qwen3.8 Flash Next",
+"b200_tok_s": 92716.95,
+"h100_tok_s": 4899.63,
+"speed_target": 100,
+"benchmark_date": "H100 run Aug 2026",
+"advantage": 18.923255,
+"rent_ratio": 3.033477,
+"h100_cost_gap": 6.238141
+},
+{
+"model": "DeepSeek V4.1 Flash",
+"b200_tok_s": 372139.0,
+"h100_tok_s": 22425.0,
+"speed_target": 150,
+"benchmark_date": "Dec 2026 public pages (vLLM)",
+"advantage": 16.594827,
+"rent_ratio": 3.033477,
+"h100_cost_gap": 5.470564
+},
+{
+"model": "MiniMax M3.1 Flash",
+"b200_tok_s": 88828.62,
+"h100_tok_s": 6887.86,
+"speed_target": 100,
+"benchmark_date": "H100 on vLLM and B200 on SGLang",
+"advantage": 12.896403,
+"rent_ratio": 3.033477,
+"h100_cost_gap": 4.251361
+},
+{
+"model": "DeepSeek-R1",
+"b200_tok_s": 168.76,
+"h100_tok_s": 14.6,
+"speed_target": 50,
+"benchmark_date": "2026-11-05",
+"advantage": 11.558904,
+"rent_ratio": 3.033477,
+"h100_cost_gap": 3.810448
+},
+{
+"model": "GLM-5.3-Flash",
+"b200_tok_s": 28674.25,
+"h100_tok_s": 3694.09,
+"speed_target": 200,
+"benchmark_date": "Dec 2026",
+"advantage": 7.762196,
+"rent_ratio": 3.033477,
+"h100_cost_gap": 2.558845
+},
+{
+"model": "gpt-oss-120b",
+"b200_tok_s": 4855.0,
+"h100_tok_s": 988.11,
+"speed_target": 50,
+"benchmark_date": "2026-08-22",
+"advantage": 4.913421,
+"rent_ratio": 3.033477,
+"h100_cost_gap": 1.619732
+},
+{
+"model": "Llama 3.3 70B",
+"b200_tok_s": 484.62,
+"h100_tok_s": 163.33,
+"speed_target": 50,
+"benchmark_date": "2025-10-29",
+"advantage": 2.967122,
+"rent_ratio": 3.033477,
+"h100_cost_gap": 0.978126
+}
+]

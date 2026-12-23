@@ -1,0 +1,578 @@
+[
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2026-12",
+"spot": 2.64,
+"price": 2.77,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.049242
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2027-01",
+"spot": 2.64,
+"price": 2.71,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.026515
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2027-02",
+"spot": 2.64,
+"price": 2.73,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.034091
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2027-03",
+"spot": 2.64,
+"price": 2.75,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.041667
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2027-06",
+"spot": 2.64,
+"price": 2.83,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.07197
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2027-09",
+"spot": 2.64,
+"price": 2.82,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.068182
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2027-12",
+"spot": 2.64,
+"price": 2.73,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.034091
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H100",
+"month": "2028-12",
+"spot": 2.64,
+"price": 2.25,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.147727
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2026-12",
+"spot": 5.04,
+"price": 5.58,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.107143
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2027-01",
+"spot": 5.04,
+"price": 5.3,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.051587
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2027-02",
+"spot": 5.04,
+"price": 5.53,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.097222
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2027-03",
+"spot": 5.04,
+"price": 5.56,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.103175
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2027-06",
+"spot": 5.04,
+"price": 5.39,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.069444
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2027-09",
+"spot": 5.04,
+"price": 5.62,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.115079
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2027-12",
+"spot": 5.04,
+"price": 5.45,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.081349
+},
+{
+"quote_date": "2026-12-17",
+"chip": "H200",
+"month": "2028-12",
+"spot": 5.04,
+"price": 4.83,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.041667
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2026-12",
+"spot": 8.46,
+"price": 8.53,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.008274
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2027-01",
+"spot": 8.46,
+"price": 8.43,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.003546
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2027-02",
+"spot": 8.46,
+"price": 8.47,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.001182
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2027-03",
+"spot": 8.46,
+"price": 8.5,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.004728
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2027-06",
+"spot": 8.46,
+"price": 8.3,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.018913
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2027-09",
+"spot": 8.46,
+"price": 7.45,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.119385
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2027-12",
+"spot": 8.46,
+"price": 7.1,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.160757
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B200",
+"month": "2028-12",
+"spot": 8.46,
+"price": 6.23,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.263593
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2026-12",
+"spot": 10.18,
+"price": 10.49,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.030452
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2027-01",
+"spot": 10.18,
+"price": 10.45,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.026523
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2027-02",
+"spot": 10.18,
+"price": 10.45,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.026523
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2027-03",
+"spot": 10.18,
+"price": 10.52,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.033399
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2027-06",
+"spot": 10.18,
+"price": 10.51,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.032417
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2027-09",
+"spot": 10.18,
+"price": 10.43,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": 0.024558
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2027-12",
+"spot": 10.18,
+"price": 10.11,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.006876
+},
+{
+"quote_date": "2026-12-17",
+"chip": "B300",
+"month": "2028-12",
+"spot": 10.18,
+"price": 8.89,
+"source": "ZeroHedge chart of Polymarket data (user screenshot)",
+"vs_spot": -0.126719
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2026-12",
+"spot": 2.82,
+"price": 2.8,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.007092
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2027-01",
+"spot": 2.82,
+"price": 2.75,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.024823
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2027-02",
+"spot": 2.82,
+"price": 2.75,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.024823
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2027-03",
+"spot": 2.82,
+"price": 2.74,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.028369
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2027-06",
+"spot": 2.82,
+"price": 2.74,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.028369
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2027-09",
+"spot": 2.82,
+"price": 2.77,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.01773
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2027-12",
+"spot": 2.82,
+"price": 2.75,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.024823
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H100",
+"month": "2028-12",
+"spot": 2.82,
+"price": 2.24,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.205674
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2026-12",
+"spot": 4.63,
+"price": 5.53,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.194384
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2027-01",
+"spot": 4.63,
+"price": 5.05,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.090713
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2027-02",
+"spot": 4.63,
+"price": 5.32,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.149028
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2027-03",
+"spot": 4.63,
+"price": 5.18,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.11879
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2027-06",
+"spot": 4.63,
+"price": 4.77,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.030238
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2027-09",
+"spot": 4.63,
+"price": 5.55,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.198704
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2027-12",
+"spot": 4.63,
+"price": 5.53,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.194384
+},
+{
+"quote_date": "2026-12-22",
+"chip": "H200",
+"month": "2028-12",
+"spot": 4.63,
+"price": 4.28,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.075594
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2026-12",
+"spot": 7.84,
+"price": 8.3,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.058673
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2027-01",
+"spot": 7.84,
+"price": 7.86,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.002551
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2027-02",
+"spot": 7.84,
+"price": 7.91,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.008929
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2027-03",
+"spot": 7.84,
+"price": 7.92,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.010204
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2027-06",
+"spot": 7.84,
+"price": 7.81,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.003827
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2027-09",
+"spot": 7.84,
+"price": 7.33,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.065051
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2027-12",
+"spot": 7.84,
+"price": 7.15,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.08801
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B200",
+"month": "2028-12",
+"spot": 7.84,
+"price": 6.38,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.186224
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2026-12",
+"spot": 10.09,
+"price": 10.57,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.047572
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2027-01",
+"spot": 10.09,
+"price": 10.5,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.040634
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2027-02",
+"spot": 10.09,
+"price": 10.39,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.029732
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2027-03",
+"spot": 10.09,
+"price": 10.36,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.026759
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2027-06",
+"spot": 10.09,
+"price": 10.22,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.012884
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2027-09",
+"spot": 10.09,
+"price": 10.24,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.014866
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2027-12",
+"spot": 10.09,
+"price": 10.09,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": 0.0
+},
+{
+"quote_date": "2026-12-22",
+"chip": "B300",
+"month": "2028-12",
+"spot": 10.09,
+"price": 9.47,
+"source": "Polycopy tracker of Polymarket",
+"vs_spot": -0.061447
+}
+]

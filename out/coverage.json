@@ -1,0 +1,34 @@
+[
+{
+"chip": "A100",
+"hit_daily": 0.891304,
+"hit_weekly": 0.782609,
+"width_daily": 0.17797,
+"width_weekly": 0.190425,
+"tests": 46
+},
+{
+"chip": "H100",
+"hit_daily": 1.0,
+"hit_weekly": 0.888889,
+"width_daily": 0.535807,
+"width_weekly": 0.288952,
+"tests": 45
+},
+{
+"chip": "H200",
+"hit_daily": 0.934783,
+"hit_weekly": 0.76087,
+"width_daily": 0.564223,
+"width_weekly": 0.363446,
+"tests": 46
+},
+{
+"chip": "B200",
+"hit_daily": 0.869565,
+"hit_weekly": 0.891304,
+"width_daily": 0.194427,
+"width_weekly": 0.267004,
+"tests": 46
+}
+]

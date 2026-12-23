@@ -1,0 +1,114 @@
+[
+{
+"input": "gw_2027",
+"low": 14.0,
+"mode": 21.0,
+"high": 28.0,
+"basis": "Sourced",
+"note": "US GW energized in 2027. Mode: SynMax ceiling in the low 20s. High: Goldman Sachs +28. Low: half of Goldman's"
+},
+{
+"input": "base_gw",
+"low": 32.0,
+"mode": 35.0,
+"high": 38.0,
+"basis": "Estimated",
+"note": "US AI capacity at end-2026: 11 + 17 GW tracked for 2025-26, plus 4-10 GW assumed built before 2025"
+},
+{
+"input": "perf_per_gw",
+"low": 1.2,
+"mode": 1.7,
+"high": 2.5,
+"basis": "Judgment",
+"note": "Rentable compute per GW of 2027 additions relative to the installed fleet"
+},
+{
+"input": "base_demand",
+"low": 1.2,
+"mode": 2.1,
+"high": 3.6,
+"basis": "Judgment",
+"note": "2027 growth in compute demand before any efficiency effect, at constant rents"
+},
+{
+"input": "efficiency",
+"low": 1.4,
+"mode": 2.0,
+"high": 3.0,
+"basis": "Estimated",
+"note": "2027 fall in compute per token (caching, architecture, software). Mode: project roadmap, 2x a year"
+},
+{
+"input": "usage_resp",
+"low": 0.6,
+"mode": 1.1,
+"high": 1.8,
+"basis": "Judgment",
+"note": "Usage response: % more tokens for each 1% fall in cost per token. Above 1, efficiency raises compute demand"
+},
+{
+"input": "elasticity",
+"low": 1.0,
+"mode": 1.5,
+"high": 3.0,
+"basis": "Judgment",
+"note": "Combined demand and supply response to rents. Lower means larger price moves"
+},
+{
+"input": "slip",
+"low": 0.05,
+"mode": 0.2,
+"high": 0.5,
+"basis": "Judgment",
+"note": "Share of each quarter's capacity that slips into the next"
+},
+{
+"input": "rubin_discount_H100",
+"low": -0.76,
+"mode": -0.47,
+"high": -0.25,
+"basis": "House call",
+"note": "Log rent discount by end-2027 as newer chips arrive"
+},
+{
+"input": "rubin_discount_H200",
+"low": -1.483,
+"mode": -0.455,
+"high": -0.297,
+"basis": "House call",
+"note": "Log rent discount by end-2027 as newer chips arrive"
+},
+{
+"input": "rubin_discount_B200",
+"low": -0.519,
+"mode": -0.258,
+"high": -0.138,
+"basis": "House call",
+"note": "Log rent discount by end-2027 as newer chips arrive"
+},
+{
+"input": "rubin_discount_B300",
+"low": -0.12,
+"mode": -0.04,
+"high": 0.0,
+"basis": "Judgment",
+"note": "Log rent discount by end-2027 as newer chips arrive"
+},
+{
+"input": "demand_shock",
+"low": null,
+"mode": 0.08,
+"high": null,
+"basis": "Judgment",
+"note": "Quarterly s.d. of demand surprises, such as model launches"
+},
+{
+"input": "vol_of_vol",
+"low": null,
+"mode": 0.25,
+"high": null,
+"basis": "Judgment",
+"note": "Uncertainty over whether the last 90 days are typical"
+}
+]

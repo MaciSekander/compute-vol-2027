@@ -1,0 +1,26 @@
+[
+{
+"chip": "H200",
+"full_cost": 1.22,
+"rent": 3.48,
+"token_revenue": 5.25,
+"rent_basis": "Index",
+"cushion": 0.649425
+},
+{
+"chip": "B200",
+"full_cost": 1.73,
+"rent": 6.45,
+"token_revenue": 41.28,
+"rent_basis": "Index",
+"cushion": 0.731783
+},
+{
+"chip": "GB300",
+"full_cost": 2.31,
+"rent": 4.55,
+"token_revenue": 125.08,
+"rent_basis": "Five-year contract",
+"cushion": 0.492308
+}
+]

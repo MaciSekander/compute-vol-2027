@@ -1,0 +1,58 @@
+[
+{
+"input": "Base demand growth",
+"low_value": 1.2,
+"high_value": 3.6,
+"rent_at_low": -0.259903,
+"rent_at_high": 0.539464,
+"swing": 0.799367
+},
+{
+"input": "Usage response",
+"low_value": 0.6,
+"high_value": 1.8,
+"rent_at_low": -0.146958,
+"rent_at_high": 0.485233,
+"swing": 0.632191
+},
+{
+"input": "Compute per new GW",
+"low_value": 1.2,
+"high_value": 2.5,
+"rent_at_low": 0.196362,
+"rent_at_high": -0.06763,
+"swing": 0.263992
+},
+{
+"input": "GW energized",
+"low_value": 14.0,
+"high_value": 28.0,
+"rent_at_low": 0.215277,
+"rent_at_high": -0.031112,
+"swing": 0.246389
+},
+{
+"input": "Price response",
+"low_value": 1.0,
+"high_value": 3.0,
+"rent_at_low": 0.11422,
+"rent_at_high": 0.036709,
+"swing": 0.077511
+},
+{
+"input": "Existing AI capacity",
+"low_value": 32.0,
+"high_value": 38.0,
+"rent_at_low": 0.042131,
+"rent_at_high": 0.104313,
+"swing": 0.062182
+},
+{
+"input": "Efficiency gain",
+"low_value": 1.4,
+"high_value": 3.0,
+"rent_at_low": 0.049511,
+"rent_at_high": 0.104214,
+"swing": 0.054703
+}
+]

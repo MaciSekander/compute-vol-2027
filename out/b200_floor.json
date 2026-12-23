@@ -1,0 +1,22 @@
+[
+{
+"setting": "GLM-5.3-Flash, 160 tok/s",
+"advantage": 1.252019,
+"breakeven": 8.05898
+},
+{
+"setting": "GLM-5.3-Flash, 200 tok/s",
+"advantage": 1.23397,
+"breakeven": 8.176859
+},
+{
+"setting": "MiniMax M3.1 Flash, 100 tok/s",
+"advantage": 1.527304,
+"breakeven": 6.606411
+},
+{
+"setting": "MiniMax M3.1 Flash, 200 tok/s",
+"advantage": 1.314794,
+"breakeven": 7.674204
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"chip": "H100",
+"market_rent": 2.88,
+"parity_rent": 1.2,
+"premium": 2.4
+},
+{
+"chip": "H200",
+"market_rent": 3.48,
+"parity_rent": 2.9,
+"premium": 1.2
+},
+{
+"chip": "B200",
+"market_rent": 6.45,
+"parity_rent": 3.57,
+"premium": 1.806723
+},
+{
+"chip": "B300",
+"market_rent": 7.53,
+"parity_rent": 7.53,
+"premium": 1.0
+}
+]

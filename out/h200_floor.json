@@ -1,0 +1,44 @@
+[
+{
+"setting": "Qwen3.8 Flash Next, 50 tok/s",
+"b200_faster": 1.531453,
+"breakeven_now": 5.462296,
+"breakeven_dec27": 4.570823
+},
+{
+"setting": "Qwen3.8 Flash Next, 100 tok/s",
+"b200_faster": 2.304581,
+"breakeven_now": 3.629835,
+"breakeven_dec27": 3.037428
+},
+{
+"setting": "Qwen3.8 Flash Next, 150 tok/s",
+"b200_faster": 2.691525,
+"breakeven_now": 3.107996,
+"breakeven_dec27": 2.600756
+},
+{
+"setting": "GLM-5.3-Flash, 160 tok/s",
+"b200_faster": 5.092901,
+"breakeven_now": 1.642531,
+"breakeven_dec27": 1.374462
+},
+{
+"setting": "GLM-5.3-Flash, 200 tok/s",
+"b200_faster": 4.799346,
+"breakeven_now": 1.742998,
+"breakeven_dec27": 1.458532
+},
+{
+"setting": "MiniMax M3.1 Flash, 100 tok/s",
+"b200_faster": 7.976078,
+"breakeven_now": 1.048792,
+"breakeven_dec27": 0.877624
+},
+{
+"setting": "DeepSeek V4.1 Flash, 150 tok/s",
+"b200_faster": 20.773161,
+"breakeven_now": 0.402695,
+"breakeven_dec27": 0.336973
+}
+]

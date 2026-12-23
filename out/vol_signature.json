@@ -1,0 +1,210 @@
+[
+{
+"provider": "Ornn",
+"chip": "A100",
+"horizon_days": 1,
+"vol": 0.446944,
+"lo": 0.324978,
+"hi": 0.446821
+},
+{
+"provider": "Ornn",
+"chip": "A100",
+"horizon_days": 3,
+"vol": 0.444871,
+"lo": 0.309767,
+"hi": 0.470278
+},
+{
+"provider": "Ornn",
+"chip": "A100",
+"horizon_days": 7,
+"vol": 0.402553,
+"lo": 0.273466,
+"hi": 0.509649
+},
+{
+"provider": "Ornn",
+"chip": "A100",
+"horizon_days": 14,
+"vol": 0.407415,
+"lo": 0.25167,
+"hi": 0.549988
+},
+{
+"provider": "Ornn",
+"chip": "A100",
+"horizon_days": 21,
+"vol": 0.424284,
+"lo": 0.225097,
+"hi": 0.581677
+},
+{
+"provider": "Ornn",
+"chip": "H100",
+"horizon_days": 1,
+"vol": 1.020403,
+"lo": 0.869673,
+"hi": 1.126588
+},
+{
+"provider": "Ornn",
+"chip": "H100",
+"horizon_days": 3,
+"vol": 0.904656,
+"lo": 0.732578,
+"hi": 1.05522
+},
+{
+"provider": "Ornn",
+"chip": "H100",
+"horizon_days": 7,
+"vol": 0.569709,
+"lo": 0.553643,
+"hi": 0.773133
+},
+{
+"provider": "Ornn",
+"chip": "H100",
+"horizon_days": 14,
+"vol": 0.474122,
+"lo": 0.44526,
+"hi": 0.740511
+},
+{
+"provider": "Ornn",
+"chip": "H100",
+"horizon_days": 21,
+"vol": 0.452855,
+"lo": 0.373093,
+"hi": 0.742378
+},
+{
+"provider": "Ornn",
+"chip": "H200",
+"horizon_days": 1,
+"vol": 1.066772,
+"lo": 0.920901,
+"hi": 1.200925
+},
+{
+"provider": "Ornn",
+"chip": "H200",
+"horizon_days": 3,
+"vol": 1.149868,
+"lo": 0.969936,
+"hi": 1.293428
+},
+{
+"provider": "Ornn",
+"chip": "H200",
+"horizon_days": 7,
+"vol": 0.836227,
+"lo": 0.736818,
+"hi": 1.039969
+},
+{
+"provider": "Ornn",
+"chip": "H200",
+"horizon_days": 14,
+"vol": 0.680594,
+"lo": 0.592952,
+"hi": 1.01824
+},
+{
+"provider": "Ornn",
+"chip": "H200",
+"horizon_days": 21,
+"vol": 0.68591,
+"lo": 0.506459,
+"hi": 1.025435
+},
+{
+"provider": "Ornn",
+"chip": "B200",
+"horizon_days": 1,
+"vol": 0.3532,
+"lo": 0.263061,
+"hi": 0.465801
+},
+{
+"provider": "Ornn",
+"chip": "B200",
+"horizon_days": 3,
+"vol": 0.41773,
+"lo": 0.315981,
+"hi": 0.5235
+},
+{
+"provider": "Ornn",
+"chip": "B200",
+"horizon_days": 7,
+"vol": 0.50409,
+"lo": 0.343291,
+"hi": 0.645004
+},
+{
+"provider": "Ornn",
+"chip": "B200",
+"horizon_days": 14,
+"vol": 0.538889,
+"lo": 0.294068,
+"hi": 0.751704
+},
+{
+"provider": "Ornn",
+"chip": "B200",
+"horizon_days": 21,
+"vol": 0.560422,
+"lo": 0.264646,
+"hi": 0.81911
+},
+{
+"provider": "Silicon Data",
+"chip": "H100",
+"horizon_days": 1,
+"vol": 0.144691,
+"lo": null,
+"hi": null
+},
+{
+"provider": "Silicon Data",
+"chip": "H100",
+"horizon_days": 3,
+"vol": 0.149696,
+"lo": null,
+"hi": null
+},
+{
+"provider": "Silicon Data",
+"chip": "H100",
+"horizon_days": 7,
+"vol": 0.149344,
+"lo": null,
+"hi": null
+},
+{
+"provider": "Silicon Data",
+"chip": "B200",
+"horizon_days": 1,
+"vol": 0.209174,
+"lo": null,
+"hi": null
+},
+{
+"provider": "Silicon Data",
+"chip": "B200",
+"horizon_days": 3,
+"vol": 0.228376,
+"lo": null,
+"hi": null
+},
+{
+"provider": "Silicon Data",
+"chip": "B200",
+"horizon_days": 7,
+"vol": 0.304883,
+"lo": null,
+"hi": null
+}
+]

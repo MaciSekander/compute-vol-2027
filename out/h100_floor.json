@@ -1,0 +1,37 @@
+[
+{
+"model": "Qwen3.8 Flash Next",
+"breakeven_now": 0.442062,
+"breakeven_dec27": 0.369915
+},
+{
+"model": "DeepSeek V4.1 Flash",
+"breakeven_now": 0.504088,
+"breakeven_dec27": 0.421818
+},
+{
+"model": "MiniMax M3.1 Flash",
+"breakeven_now": 0.64865,
+"breakeven_dec27": 0.542787
+},
+{
+"model": "DeepSeek-R1",
+"breakeven_now": 0.723706,
+"breakeven_dec27": 0.605594
+},
+{
+"model": "GLM-5.3-Flash",
+"breakeven_now": 1.077691,
+"breakeven_dec27": 0.901807
+},
+{
+"model": "gpt-oss-120b",
+"breakeven_now": 1.702531,
+"breakeven_dec27": 1.424669
+},
+{
+"model": "Llama 3.3 70B",
+"breakeven_now": 2.819314,
+"breakeven_dec27": 2.359189
+}
+]

@@ -1,0 +1,44 @@
+[
+{
+"date": "8 Jan 2027",
+"event": "CFTC review deadline for CME GPU futures",
+"why_it_matters": "A regulated hedge could deepen trading, or slip a third time",
+"status": "Dated",
+"source": "https://munichmoneytalks.substack.com/p/compute-futures-a-hardware-and-credit"
+},
+{
+"date": "Late Jan to Feb",
+"event": "Hyperscaler Q4 earnings and 2027 capex guidance",
+"why_it_matters": "First hard read on how much capacity slipped",
+"status": "Usual season, dates not confirmed",
+"source": ""
+},
+{
+"date": "Late Feb",
+"event": "Nvidia Q4 FY2027 results",
+"why_it_matters": "Rubin shipment pace against the 18,000-rack Q1 estimate",
+"status": "Usual season, date not confirmed",
+"source": ""
+},
+{
+"date": "15 Mar 2027",
+"event": "Nvidia GTC, San Jose (15 to 18 March)",
+"why_it_matters": "Roadmap news reprices older chips",
+"status": "Dated",
+"source": "https://www.cmswire.com/events/conference/nvidia-gtc-san-jose-2027/"
+},
+{
+"date": "Q1 2027",
+"event": "Nscale West Virginia financing expected to close",
+"why_it_matters": "Tests whether lenders still fund neocloud capacity",
+"status": "Expected",
+"source": "Project file: CER methodology"
+},
+{
+"date": "Q2 2027",
+"event": "Nomura sees 20,000 racks delivered, up from 14,000 in Q4 2026",
+"why_it_matters": "Q1 racks reach customers about a quarter later in our model",
+"status": "Forecast",
+"source": "https://www.vlsi.kr/en/nomura-rubin-supply-cut-en/"
+}
+]

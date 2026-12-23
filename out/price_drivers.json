@@ -1,0 +1,22 @@
+[
+{
+"driver": "Caching",
+"points_of_decline": 33,
+"source": "OpenRouter State of AI 2026"
+},
+{
+"driver": "Shift to open-weight models",
+"points_of_decline": 28,
+"source": "OpenRouter State of AI 2026"
+},
+{
+"driver": "More input-heavy traffic",
+"points_of_decline": 16,
+"source": "OpenRouter State of AI 2026"
+},
+{
+"driver": "Everything else, incl. list-price cuts",
+"points_of_decline": 7,
+"source": "Remainder of the 84-point fall (our subtraction)"
+}
+]

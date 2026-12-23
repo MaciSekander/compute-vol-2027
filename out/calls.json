@@ -1,0 +1,34 @@
+[
+{
+"chip": "H100",
+"view": "Falls, held up by older, smaller models",
+"rent_now": 2.757644,
+"model_change": -0.309829,
+"chance_lower": 0.77287,
+"market_change": -0.002772
+},
+{
+"chip": "H200",
+"view": "Falls most: weak on three of four new models",
+"rent_now": 5.48032,
+"model_change": -0.460971,
+"chance_lower": 0.797415,
+"market_change": 0.009065
+},
+{
+"chip": "B200",
+"view": "Eases as B300 and Rubin capacity arrives",
+"rent_now": 8.365249,
+"model_change": -0.165639,
+"chance_lower": 0.623845,
+"market_change": -0.145273
+},
+{
+"chip": "B300",
+"view": "Holds up best",
+"rent_now": 10.09,
+"model_change": 0.072899,
+"chance_lower": 0.451615,
+"market_change": 0.0
+}
+]

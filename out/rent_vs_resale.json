@@ -1,0 +1,20 @@
+[
+{
+"period": "2025",
+"rents": "H100 rents down about 30%",
+"used_hardware": "Median used H100 price rose",
+"source": "SemiAnalysis index and American Compute June 2026 report, via American Compute"
+},
+{
+"period": "2026",
+"rents": "H100 rents up about 55%",
+"used_hardware": "Used GPU basket 107 in April, 90 in October",
+"source": "Silicon Data via Apollo; American Compute resale index (first half of 2025 = 100)"
+},
+{
+"period": "2027 forecast",
+"rents": "H100 down about 30% in our call",
+"used_hardware": "H100 worth 11% to 42% of its original price",
+"source": "American Compute conservative and moderate bands for 12-month deals"
+}
+]
