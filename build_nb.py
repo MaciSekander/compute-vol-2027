@@ -1,7 +1,7 @@
 import nbformat as nbf
 nb=nbf.v4.new_notebook(); C=[]
 md=lambda s:C.append(nbf.v4.new_markdown_cell(s.strip())); py=lambda s:C.append(nbf.v4.new_code_cell(s.strip()))
-md("""# How volatile will GPU rents be in 2027?
+md("""# GPU rental market outlook for 2027
 **As of 22 December 2026.** Research, not trading advice.
 
 This notebook asks three questions:
@@ -9,7 +9,7 @@ This notebook asks three questions:
 2. **How volatile do traders expect them to be?** Backed out of Polymarket's price ranges for each 2027 month.
 3. **What would make rents rise or fall?** A demand and supply model covering token growth, efficiency, energized capacity and Rubin's arrival.
 
-It then combines 1 to 3 into a quarterly volatility forecast. Model code is in `cvol.py`, data in `data/`. Each assumption is labeled **Sourced**, **Estimated** or **Judgment**.""")
+Realized volatility, market-implied uncertainty and conditional rent scenarios are kept separate; the short history does not support a reliable independent quarterly volatility forecast. Model code is in `cvol.py`, data in `data/`. Each assumption is labeled **Sourced**, **Estimated** or **Judgment**.""")
 py("""%matplotlib inline
 import json, pathlib, numpy as np, pandas as pd, matplotlib as mpl, matplotlib.pyplot as plt
 import cvol as v
@@ -130,21 +130,9 @@ py("""SC=[('Base case','Demand slightly outgrows a doubling of capacity',dict())
 ('Efficiency outruns usage','Compute per token falls 3x, usage responds weakly',dict(eff=3.0,resp=.7)),
 ('Models plateau','Slower demand and slower efficiency gains',dict(bd=1.5,eff=1.5))]
 sc=save('scenarios',pd.DataFrame([dict(scenario=a,story=b,**v.central(**k)) for a,b,k in SC])); sc.style.format({'tokens':'{:.1f}x','demand':'{:.2f}x','supply':'{:.2f}x','rent':'{:+.0%}'})""")
-md("""## 4. The 2027 volatility forecast
-Two estimates per quarter: the **model** (recent volatility plus fundamentals) and the **market** (section 2). Neither has a track record, so the forecast is their equal-weight average in variance. That weighting is a judgment.""")
-py("""rows=[]
-for c in ['H100','B200','B300']:
-    tot=res[c]['total'].std(0)*2; fun=res[c]['fund'].std(0)*2; m=qi[qi.chip==c].implied_fwd.values
-    for i,q in enumerate(['Q1','Q2','Q3','Q4']): rows.append(dict(chip=c,quarter=q,model=tot[i],fundamentals_only=fun[i],market=m[i],forecast=np.sqrt((tot[i]**2+m[i]**2)/2)))
-fc=save('vol_forecast',pd.DataFrame(rows))
-fig,ax=plt.subplots(1,3,figsize=(11,4),sharey=True)
-for a,c in zip(ax,['H100','B200','B300']):
-    g=fc[fc.chip==c]; x=np.arange(4); a.vlines(x,g[['model','market']].min(axis=1),g[['model','market']].max(axis=1),color='#cccccc',lw=6); a.plot(x,g.forecast,'o-',color=COL[c]); a.set_xticks(x,g.quarter); a.set_xlim(-.4,3.4); a.set_title(c); a.grid(axis='x',visible=False)
-    for i,t in enumerate(g.forecast): a.text(i,t+.045,f'{t:.0%}',ha='center')
-ax[0].set_ylim(0,1.1); ax[0].yaxis.set_major_formatter(pct(0)); src('Line: forecast. Gray bar: gap between model and market. Sources: Ornn Data, Polymarket via Polycopy, our model.'); plt.tight_layout(); plt.savefig(FIG/'5_forecast.png',bbox_inches='tight'); plt.show(); fc.style.format({k:'{:.0%}' for k in ['model','fundamentals_only','market','forecast']})""")
-md("""**Reading.** Uncertainty about demand and capacity explains only a small part of the total. Most of it is market news: contracts, launches, financing, and who happens to need chips that week.
+md("""## 4. Conditional rental price scenarios
 
-### What does that mean in dollars?
+### Modeled rental ranges versus market-implied ranges
 Model ranges against traders' ranges for the same settlement month. The model starts from each chip's trailing 14-day average, so one noisy day does not move it.""")
 py("""rows=[]
 for c in ['H100','H200','B200']:
@@ -225,7 +213,7 @@ md("""## 5. What this can and cannot support
 - **Contract rents.** Everything here is on-demand or short-term. One-year reservations, the project's primary series, will move less and later.
 - **Power as the only limit.** Jefferies reports the 2027 constraint shifting toward advanced chip packaging. The model treats energized capacity as one number, whatever limits it.
 
-**A caution on forward prices.** In November 2025 the forward curve implied $1.58 for the H100 a year later, and the index printed $3.08. That miss is about one standard deviation at 65% volatility.
+**A caution on forward prices.** In November 2025 the forward curve implied $1.58 for the H100 a year later, and the index printed $3.08. This illustrates why a thin forward curve is not a reliable point forecast.
 
 **Data terms.** Ornn says redistribution and commercial use are subject to its terms. Check them before publishing its series.""")
 nb.cells=C; nb.metadata.kernelspec=dict(display_name='Python 3',language='python',name='python3'); nbf.write(nb,'gpu_rent_volatility_2027.ipynb')
