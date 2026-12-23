@@ -1,0 +1,14 @@
+id,period,low,base,high,unit,source,url
+us_added_2025,2025,11,11,11,GW gross,"SynMax satellite tracking, via Jefferies",https://assets.theregister.com/2026/09/30/20267/
+us_added_2026,2026,16,17,18,GW gross,"SynMax satellite tracking, via Jefferies (midpoint ours)",https://assets.theregister.com/2026/09/30/20267/
+us_added_2027,2027,19,21,23,GW gross,"SynMax practical ceiling ""low 20s"" (numeric range ours)",https://assets.theregister.com/2026/09/30/20267/
+us_added_2027_gs,2027,28,28,28,GW,"Goldman Sachs Research, December 2026",https://www.goldmansachs.com/insights/articles/how-fast-will-power-capacity-for-us-data-centers-grow
+us_added_2026_gs,2026,18,18,18,GW,"Goldman Sachs Research, December 2026",https://www.goldmansachs.com/insights/articles/how-fast-will-power-capacity-for-us-data-centers-grow
+chip_implied_2026,2026,16,16,16,GW IT,Jefferies semiconductor team,https://news.futunn.com/en/post/1000230681/variables-in-data-center-delivery-permitting-power-and-packaging
+chip_implied_2027,2027,35,35,35,GW IT,Jefferies semiconductor team,https://news.futunn.com/en/post/1000230681/variables-in-data-center-delivery-permitting-power-and-packaging
+global_2026_sa,2026,25,25,25,GW IT ex-China,SemiAnalysis,https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027
+global_2027_sa,2027,51.2,51.2,51.2,GW IT ex-China,SemiAnalysis,https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027
+racks_q4_26,2026Q4,14,14,14,thousand NVL72 racks,Nomura,https://www.vlsi.kr/en/nomura-rubin-supply-cut-en/
+racks_q1_27,2027Q1,18,18,18,thousand NVL72 racks,Nomura,https://www.vlsi.kr/en/nomura-rubin-supply-cut-en/
+racks_q2_27,2027Q2,20,20,20,thousand NVL72 racks,Nomura,https://www.vlsi.kr/en/nomura-rubin-supply-cut-en/
+racks_2027,2027,75,75,75,thousand NVL72 racks,Nomura,https://wearethefrontier.org/world/2026/11/29/nvidia-rubin-supply-cut-ai-data-centers

@@ -1,0 +1,65 @@
+quote_date,chip,month,spot,price,source
+2026-12-17,H100,2026-12,2.64,2.77,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H100,2027-01,2.64,2.71,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H100,2027-02,2.64,2.73,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H100,2027-03,2.64,2.75,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H100,2027-06,2.64,2.83,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H100,2027-09,2.64,2.82,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H100,2027-12,2.64,2.73,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H100,2028-12,2.64,2.25,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2026-12,5.04,5.58,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2027-01,5.04,5.30,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2027-02,5.04,5.53,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2027-03,5.04,5.56,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2027-06,5.04,5.39,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2027-09,5.04,5.62,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2027-12,5.04,5.45,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,H200,2028-12,5.04,4.83,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2026-12,8.46,8.53,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2027-01,8.46,8.43,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2027-02,8.46,8.47,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2027-03,8.46,8.50,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2027-06,8.46,8.30,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2027-09,8.46,7.45,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2027-12,8.46,7.10,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B200,2028-12,8.46,6.23,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2026-12,10.18,10.49,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2027-01,10.18,10.45,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2027-02,10.18,10.45,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2027-03,10.18,10.52,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2027-06,10.18,10.51,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2027-09,10.18,10.43,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2027-12,10.18,10.11,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-17,B300,2028-12,10.18,8.89,ZeroHedge chart of Polymarket data (user screenshot)
+2026-12-22,H100,2026-12,2.82,2.80,Polycopy tracker of Polymarket
+2026-12-22,H100,2027-01,2.82,2.75,Polycopy tracker of Polymarket
+2026-12-22,H100,2027-02,2.82,2.75,Polycopy tracker of Polymarket
+2026-12-22,H100,2027-03,2.82,2.74,Polycopy tracker of Polymarket
+2026-12-22,H100,2027-06,2.82,2.74,Polycopy tracker of Polymarket
+2026-12-22,H100,2027-09,2.82,2.77,Polycopy tracker of Polymarket
+2026-12-22,H100,2027-12,2.82,2.75,Polycopy tracker of Polymarket
+2026-12-22,H100,2028-12,2.82,2.24,Polycopy tracker of Polymarket
+2026-12-22,H200,2026-12,4.63,5.53,Polycopy tracker of Polymarket
+2026-12-22,H200,2027-01,4.63,5.05,Polycopy tracker of Polymarket
+2026-12-22,H200,2027-02,4.63,5.32,Polycopy tracker of Polymarket
+2026-12-22,H200,2027-03,4.63,5.18,Polycopy tracker of Polymarket
+2026-12-22,H200,2027-06,4.63,4.77,Polycopy tracker of Polymarket
+2026-12-22,H200,2027-09,4.63,5.55,Polycopy tracker of Polymarket
+2026-12-22,H200,2027-12,4.63,5.53,Polycopy tracker of Polymarket
+2026-12-22,H200,2028-12,4.63,4.28,Polycopy tracker of Polymarket
+2026-12-22,B200,2026-12,7.84,8.30,Polycopy tracker of Polymarket
+2026-12-22,B200,2027-01,7.84,7.86,Polycopy tracker of Polymarket
+2026-12-22,B200,2027-02,7.84,7.91,Polycopy tracker of Polymarket
+2026-12-22,B200,2027-03,7.84,7.92,Polycopy tracker of Polymarket
+2026-12-22,B200,2027-06,7.84,7.81,Polycopy tracker of Polymarket
+2026-12-22,B200,2027-09,7.84,7.33,Polycopy tracker of Polymarket
+2026-12-22,B200,2027-12,7.84,7.15,Polycopy tracker of Polymarket
+2026-12-22,B200,2028-12,7.84,6.38,Polycopy tracker of Polymarket
+2026-12-22,B300,2026-12,10.09,10.57,Polycopy tracker of Polymarket
+2026-12-22,B300,2027-01,10.09,10.50,Polycopy tracker of Polymarket
+2026-12-22,B300,2027-02,10.09,10.39,Polycopy tracker of Polymarket
+2026-12-22,B300,2027-03,10.09,10.36,Polycopy tracker of Polymarket
+2026-12-22,B300,2027-06,10.09,10.22,Polycopy tracker of Polymarket
+2026-12-22,B300,2027-09,10.09,10.24,Polycopy tracker of Polymarket
+2026-12-22,B300,2027-12,10.09,10.09,Polycopy tracker of Polymarket
+2026-12-22,B300,2028-12,10.09,9.47,Polycopy tracker of Polymarket

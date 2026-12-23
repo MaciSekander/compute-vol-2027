@@ -1,0 +1,8 @@
+model,b200_tok_s,h100_tok_s,speed_target,benchmark_date
+Qwen3.8 Flash Next,92716.95,4899.63,100,H100 run Aug 2026
+DeepSeek V4.1 Flash,372139,22425,150,Dec 2026 public pages (vLLM)
+MiniMax M3.1 Flash,88828.62,6887.86,100,H100 on vLLM and B200 on SGLang
+DeepSeek-R1,168.76,14.60,50,2026-11-05
+GLM-5.3-Flash,28674.25,3694.09,200,Dec 2026
+gpt-oss-120b,4855.00,988.11,50,2026-08-22
+Llama 3.3 70B,484.62,163.33,50,2025-10-29

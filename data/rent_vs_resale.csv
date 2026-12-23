@@ -1,0 +1,4 @@
+period,rents,used_hardware,source
+2025,H100 rents down about 30%,Median used H100 price rose,"SemiAnalysis index and American Compute June 2026 report, via American Compute"
+2026,H100 rents up about 55%,"Used GPU basket 107 in April, 90 in October","Silicon Data via Apollo; American Compute resale index (first half of 2025 = 100)"
+2027 forecast,H100 down about 30% in our call,H100 worth 11% to 42% of its original price,American Compute conservative and moderate bands for 12-month deals
