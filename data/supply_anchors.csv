@@ -12,3 +12,5 @@ racks_q4_26,2026Q4,14,14,14,thousand NVL72 racks,Nomura,https://www.vlsi.kr/en/n
 racks_q1_27,2027Q1,18,18,18,thousand NVL72 racks,Nomura,https://www.vlsi.kr/en/nomura-rubin-supply-cut-en/
 racks_q2_27,2027Q2,20,20,20,thousand NVL72 racks,Nomura,https://www.vlsi.kr/en/nomura-rubin-supply-cut-en/
 racks_2027,2027,75,75,75,thousand NVL72 racks,Nomura,https://wearethefrontier.org/world/2026/11/29/nvidia-rubin-supply-cut-ai-data-centers
+house_2027_ex_china,2027,35,39.3,42,GW net IT ex-China,House delivery scenario (SemiAnalysis less planned projects at central case),https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027
+ex_china_ai_2026,2026,9.9,15.5,20.5,GW AI IT ex-China,Center for Technology & Statecraft,https://techstatecraft.org/compute/
