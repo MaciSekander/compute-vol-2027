@@ -7,16 +7,17 @@ CHIPS = ["H100", "H200", "B200", "B300"]
 
 # (low, mode, high, basis, note). basis: Sourced / Estimated / Judgment
 ASSUMPTIONS = {
- "gw_2027":     (14, 21, 28, "Sourced",  "US GW energized in 2027. Mode: SynMax ceiling in the low 20s. High: Goldman Sachs +28. Low: half of Goldman's"),
- "base_gw":     (32, 35, 38, "Estimated","US AI capacity at end-2026: 11 + 17 GW tracked for 2025-26, plus 4-10 GW assumed built before 2025"),
+ "gw_2027":     (35, 39.3, 42, "Judgment", "Net data-center IT GW additions globally ex-China. SemiAnalysis 51.2 GW less 11.9 GW still planned = 39.3; house delivery range, not a measured forecast"),
+ "ai_share":     (0.60,0.70,0.85,"Judgment","Share of new data-center IT load serving AI; prior-year ex-China estimate 15.5/24.0 GW (Center for Technology & Statecraft); utilization and merchant availability not measured"),
+ "base_gw":     (30, 35, 43, "Judgment","End-2026 ex-China installed AI IT GW proxy; 30.1 GW estimated AI IT additions in 2023–26, vs 42.8 GW shipment-implied additions (Center for Technology & Statecraft). Stock uncertain; 35 GW mode, not a census"),
  "perf_per_gw": (1.2,1.7,2.5,"Judgment", "Rentable compute per GW of 2027 additions relative to the installed fleet"),
  "base_demand": (1.2,2.1,3.6,"Judgment", "2027 growth in compute demand before any efficiency effect, at constant rents"),
  "efficiency":  (1.4,2.0,3.0,"Estimated","2027 fall in compute per token (caching, architecture, software). Mode: project roadmap, 2x a year"),
  "usage_resp":  (0.6,1.1,1.8,"Judgment", "Usage response: % more tokens for each 1% fall in cost per token. Above 1, efficiency raises compute demand"),
  "elasticity":  (1.0,1.5,3.0,"Judgment", "Combined demand and supply response to rents. Lower means larger price moves"),
- "slip":        (0.05,0.2,0.5,"Judgment","Share of each quarter's capacity that slips into the next"),
+ "slip":        (0.05,0.2,0.5,"Judgment","Share of quarterly deliveries deferred within the year; annual net additions held fixed"),
 }
-# Log rent discount as Rubin lands, in logs, set as house calls on 22 Dec 2026 from cost-per-token break-evens.
+# Log rent discount as Rubin lands, in logs, calibrated on 22 Dec 2026 from cost-per-token break-evens (benchmark reference scenarios, not revised price forecasts).
 # B200 $7.00: matches a $10.09 B300 at $6.60-8.20 on same-engine GLM-5.3-Flash and MiniMax M3.1 Flash runs.
 # H200 $3.00: matches a $7.00 B200 at $1.40 (GLM-5.3-Flash) to $4.58 (Qwen3.8 Flash Next at 50 tok/s).
 # H100 $1.92: between gpt-oss-120b ($1.42) and Llama 3.3 70B ($2.36) at a $7.00 B200. B300: judgment.
@@ -25,7 +26,7 @@ WEDGE_BASIS = {"H100":"House call","H200":"House call","B200":"House call","B300
 DEMAND_SHOCK_Q = 0.08                  # Judgment: s.d. of quarterly log demand surprise (model launches)
 VOL_OF_VOL = 0.25                      # Judgment: uncertainty about whether the last 90 days are typical
 RACKS = np.array([14, 18, 20, 18.5])   # thousand racks: Q4 26, Q1-Q3 27, i.e. one quarter from shipment to power-on
-GW_2026 = 17.0
+GW_2026_AI = 15.5  # Center for Technology & Statecraft, estimated ex-China AI IT additions in 2026
 
 def load(d="data"):
     return pd.read_csv(f"{d}/gpu_index_daily.csv", parse_dates=["date"]), pd.read_csv(f"{d}/market_implied_ranges.csv"), pd.read_csv(f"{d}/supply_anchors.csv")
@@ -94,10 +95,11 @@ def tri_ppf(u,a):
 
 def fundamentals(p):
     """Quarterly log growth of demand and supply, and the market-wide log rent change they imply."""
-    w=RACKS/RACKS.sum(); A,s=p["gw_2027"],p["slip_q"]; n=len(A); dlv=np.empty((n,4)); prev=s[:,0]*GW_2026/4
+    w=RACKS/RACKS.sum(); A,s=p["gw_2027"],p["slip_q"]; n=len(A); dlv=np.empty((n,4)); prev=np.zeros(n)
     for q in range(4):
         plan=A*w[q]; dlv[:,q]=prev+plan*(1-s[:,q+1]); prev=plan*s[:,q+1]
-    cap=p["base_gw"][:,None]+p["perf_per_gw"][:,None]*np.cumsum(dlv,1)
+    dlv *= (A / dlv.sum(1))[:,None]  # net annual delivery forecast; lag changes timing, not total
+    cap=p["base_gw"][:,None]+(p["perf_per_gw"]*p["ai_share"])[:,None]*np.cumsum(dlv,1)
     lnS=np.log(cap/p["base_gw"][:,None]); dS=np.diff(np.c_[np.zeros(n),lnS],axis=1)
     lnD=np.log(p["base_demand"])+(p["usage_resp"]-1)*np.log(p["efficiency"]); dD=lnD[:,None]/4+p["dshock"]
     return dD,dS,(dD-dS)/p["elasticity"][:,None]
@@ -111,9 +113,10 @@ def simulate(sigma, n=200_000, seed=7, fix=None):
         res[c]=dict(total=dF+wd+news,fund=dF+wd)
     return p,dD,dS,res
 
-def central(gw=21,base=35,perf=1.7,bd=2.1,eff=2.0,resp=1.1,el=1.5,wedge=0.0):
+def central(gw=None,base=None,perf=None,bd=None,eff=None,resp=None,el=None,ai=None,wedge=0.0):
     """Closed-form scenario used by the scenario table."""
-    D=bd*eff**(resp-1); S=1+perf*gw/base
+    gw,base,perf,bd,eff,resp,el,ai=[ASSUMPTIONS[k][1] if x is None else x for k,x in zip(("gw_2027","base_gw","perf_per_gw","base_demand","efficiency","usage_resp","elasticity","ai_share"),(gw,base,perf,bd,eff,resp,el,ai))]
+    D=bd*eff**(resp-1); S=1+perf*ai*gw/base
     return dict(tokens=bd*eff**resp,demand=D,supply=S,rent=np.exp(np.log(D/S)/el+wedge)-1)
 
 def coverage(px, h=14, train=30, z=1.2816):

@@ -2,7 +2,7 @@ import nbformat as nbf
 nb=nbf.v4.new_notebook(); C=[]
 md=lambda s:C.append(nbf.v4.new_markdown_cell(s.strip())); py=lambda s:C.append(nbf.v4.new_code_cell(s.strip()))
 md("""# GPU rental market outlook for 2027
-**As of 22 December 2026.** Research, not trading advice.
+**Market snapshot: 22 December 2026; revised supply assumptions: 24 December 2026.** Research, not trading advice.
 
 This notebook asks three questions:
 1. **How volatile are GPU rents now?** Measured on Ornn's transaction-based daily index.
@@ -95,7 +95,7 @@ ax[1].barh(drv.driver[::-1],drv.points_of_decline[::-1],color='#257de0',height=.
 for i,t in enumerate(drv.points_of_decline[::-1]): ax[1].text(t+.4,i,t,va='center')
 src('Source: OpenRouter State of AI 2026; weekly volumes from the neocloud-credit-monitor repo and press reports.'); plt.tight_layout(); plt.savefig(FIG/'3_tokens.png',bbox_inches='tight'); plt.show(); cg.style.format({'cached_cost':'{:.0%}','growth':'{:.1f}x'})""")
 md("""### Capacity: chips are outrunning places to plug them in
-The sources use different definitions (gross power, IT power, US, global), so they are shown side by side and not added together.""")
+The sources use different definitions (gross power, IT power, US, global), so they are shown side by side and not added together. The revised house view is 35–42 GW of net data-center IT additions globally excluding China, with 39.3 GW central (51.2 GW SemiAnalysis forecast less 11.9 GW still classified as planned, per [Data Center Frontier](https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027)). Projects under construction may also slip; some planned projects may deliver. This is a delivery judgment, not a guaranteed outcome. The [Center for Technology & Statecraft](https://techstatecraft.org/compute/) estimates 30.1 GW of ex-China AI IT additions in 2023–26, including 15.5 GW in 2026; its shipment-based cross-check totals 42.8 GW. Neither is an installed-stock census. We assume 35 GW of installed AI IT load (30–43) and 70% AI share of new IT load (60–85%). Geographic scope reflects fragmented access to compute, including the [November 2026 BIS remote-access interim final rule](https://www.govinfo.gov/app/details/FR-2026-11-19/2026-23529); cross-border demand is not assumed to disappear. Annual additions are already delivery-adjusted, so quarterly slippage redistributes timing, not the annual total.""")
 py("""save('supply',sup); sup[['id','period','low','base','high','unit','source']]""")
 md("""### Assumptions
 Demand growth = base demand x efficiency^(usage response - 1). Efficiency **raises** compute demand only if usage response is above 1. That is the thesis "cheaper tokens mean more compute", written as something testable.
@@ -108,25 +108,25 @@ md("""### Does it fit 2026?
 Run the model backwards: given how much rents rose and capacity grew, how fast must compute demand have grown? The answer should be plausible beside published token growth.""")
 py("""rng=np.random.default_rng(3); n=200_000
 rise=np.log(3.08/1.96)                                              # Silicon Data H100, 28 Nov 2025 to 29 Nov 2026
-el=v.tri(rng,v.ASSUMPTIONS['elasticity'],n); pf=v.tri(rng,v.ASSUMPTIONS['perf_per_gw'],n); b25=v.tri(rng,v.ASSUMPTIONS['base_gw'],n)-17
-S26=1+pf*17/b25; D26=S26*np.exp(rise*el); q=np.quantile(D26,[.1,.5,.9])
+el=v.tri(rng,v.ASSUMPTIONS['elasticity'],n); pf=v.tri(rng,v.ASSUMPTIONS['perf_per_gw'],n); b25=v.tri(rng,v.ASSUMPTIONS['base_gw'],n)-v.GW_2026_AI
+S26=1+pf*v.GW_2026_AI/b25; D26=S26*np.exp(rise*el); q=np.quantile(D26,[.1,.5,.9])
 back=save('backcast',pd.DataFrame([dict(item='Implied 2026 growth in compute demand',low=q[0],mid=q[1],high=q[2])])); back.round(1)""")
-md("""The model needs compute demand to have grown roughly sixfold in 2026, with a wide range. For scale, Google's model-API tokens grew by more than 4x over the year, and OpenRouter's uncached input by about 11x. **This is a consistency check, not a test**: the price response is assumed.""")
+md("""The implied historical demand growth is shown above, using estimated ex-China AI IT additions and a judgmental installed base. For scale, Google's model-API tokens grew by more than 4x over the year, and OpenRouter's uncached input by about 11x. **This is a consistency check, not a test**: the price response is assumed.""")
 py("""s=sig[(sig.provider=='Ornn')&(sig.horizon_days==21)].set_index('chip').vol
 SIG={'H100':s['H100'],'H200':s['H200'],'B200':s['B200'],'B300':s['B200']}      # B300: no free index history, so the B200 stands in
 p,dD,dS,res=v.simulate(SIG); D=np.exp(dD.sum(1)); S=np.exp(dS.sum(1)); T=D*p['efficiency']
 summ=pd.DataFrame({'10%':np.quantile(np.c_[D,S,T],.1,axis=0),'median':np.median(np.c_[D,S,T],axis=0),'90%':np.quantile(np.c_[D,S,T],.9,axis=0)},index=['Compute demand growth, x','Capacity growth, x','Token growth, x']); save('growth',summ.reset_index(names='item').rename(columns={'10%':'low','90%':'high'})); summ.round(2)""")
-md("""**The break-even is the number to remember.** Median capacity growth of about 2x means compute demand has to roughly double in 2027 just to hold rents where they are.""")
-py("""g=np.array([14,17.5,21,24.5,28]); d=np.array([1.5,2.0,2.5,3.0,3.5,4.0])
-heat=save('heat',pd.DataFrame([dict(gw=a,demand=b,rent_change=float(np.exp(np.log(b/(1+1.7*a/35))/1.5)-1)) for a in g for b in d]))
+md("""**The break-even is the number to remember.** Compute demand must grow at the same rate as effective capacity to keep broad rents steady. At a twofold reduction in compute per token, token growth must be twice the capacity multiple.""")
+py("""g=np.array([35,37,39.3,41,42]); d=np.array([1.5,2.0,2.5,3.0,3.5,4.0])
+heat=save('heat',pd.DataFrame([dict(gw=a,demand=b,rent_change=float(np.exp(np.log(b/v.central(gw=a)['supply'])/v.ASSUMPTIONS['elasticity'][1])-1)) for a in g for b in d]))
 H=heat.pivot(index='demand',columns='gw',values='rent_change').sort_index(ascending=False); cm=mpl.colors.LinearSegmentedColormap.from_list('d',['#d9534f','#f0efec','#257de0'])
-fig,ax=plt.subplots(figsize=(7.5,4)); ax.imshow(H,cmap=cm,vmin=-.8,vmax=.8,aspect='auto'); ax.grid(False); ax.set_xticks(range(5),[f'{x:g} GW' for x in g]); ax.set_yticks(range(6),[f'{x:g}x' for x in H.index]); ax.set_xlabel('US capacity energized in 2027'); ax.set_ylabel('Compute demand growth')
+fig,ax=plt.subplots(figsize=(7.5,4)); ax.imshow(H,cmap=cm,vmin=-.8,vmax=.8,aspect='auto'); ax.grid(False); ax.set_xticks(range(5),[f'{x:g} GW' for x in g]); ax.set_yticks(range(6),[f'{x:g}x' for x in H.index]); ax.set_xlabel('Ex-China net data-center IT additions in 2027'); ax.set_ylabel('Compute demand growth')
 for i in range(6):
     for j in range(5): ax.text(j,i,f'{H.iloc[i,j]:+.0%}',ha='center',va='center')
 ax.set_title('Rent change over 2027, before the discount on older chips'); src('Source: our model, central price response 1.5.'); plt.tight_layout(); plt.savefig(FIG/'4_heat.png',bbox_inches='tight'); plt.show()""")
-py("""SC=[('Base case','Demand slightly outgrows a doubling of capacity',dict()),
-('Power crunch','Demand strong, only 14 GW energized, buyers cannot wait',dict(gw=14,bd=2.8,el=1.2)),
-('Supply wave','28 GW arrives as demand cools',dict(gw=28,bd=1.7)),
+py("""SC=[('Base case','Compute demand grows slightly slower than effective supply',dict()),
+('Power crunch','Demand strong, only 35 GW delivered, buyers cannot wait',dict(gw=35,bd=2.8,el=1.2)),
+('Supply wave','42 GW arrives as demand cools',dict(gw=42,bd=1.7)),
 ('Efficiency outruns usage','Compute per token falls 3x, usage responds weakly',dict(eff=3.0,resp=.7)),
 ('Models plateau','Slower demand and slower efficiency gains',dict(bd=1.5,eff=1.5))]
 sc=save('scenarios',pd.DataFrame([dict(scenario=a,story=b,**v.central(**k)) for a,b,k in SC])); sc.style.format({'tokens':'{:.1f}x','demand':'{:.2f}x','supply':'{:.2f}x','rent':'{:+.0%}'})""")
@@ -164,7 +164,7 @@ for c in v.CHIPS:
     t=res[c]['total'].sum(1); rows.append(dict(chip=c,view=VIEW[c],rent_now=st[c],model_change=float(np.exp(np.median(t))-1),chance_lower=float((t<0).mean()),market_change=float(imp[(imp.chip==c)&(imp.month=='2027-12')].expected.iloc[0]/st[c]-1)))
 save('anchors',pd.DataFrame([dict(item='Token growth needed each year to 2030, x',value=3.4),dict(item='Token growth needed in 2027, x',value=float(np.median(S)*2.0))]))
 calls=save('calls',pd.DataFrame(rows)); calls.style.format({'rent_now':'${:.2f}','model_change':'{:+.0%}','chance_lower':'{:.0%}','market_change':'{:+.0%}'})""")
-md("""**Reading.** These are **house calls built into the inputs**, not something the model discovered. By December 2027 the B200 is near $7.00, the H200 near $3.00 and the H100 near $1.92. Each is the rent at which a chip matches the next one up on cost per token, using the four InferenceX exports of 22 December 2026 where they allow it. All three fail if B300 rents rise. The B300 row rests on judgment.""")
+md("""**Reading.** The generation discounts are **house assumptions**, not something the model discovered. The original $7 B200, $3 H200 and $1.92 H100 benchmarks anchor the workload-parity scenarios; the revised conditional model medians above include the new market-wide supply assumptions. The B300 row rests on judgment.""")
 py("""ix=v.ix_load(); mt=v.ix_matched(ix); save('ix_matched',mt); mt.assign(b200_vs_h100=mt.b200/mt.h100,b200_vs_h200=mt.b200/mt.h200,h200_vs_h100=mt.h200/mt.h100,b300_vs_b200=mt.b300/mt.b200).round(2)""")
 md("""**How to read this.** Blank cells are speeds a chip was not tested at, so no ratio is given. Not every ratio is clean:
 - **GLM-5.3-Flash** is the best comparison: same engine and precision, all four chips run in the same week. The B200 was only tested above 156 tokens per second.
@@ -178,16 +178,16 @@ fl=save('h100_floor',pd.DataFrame(fl)); fl.round(2)""")
 py("""g=lambda m,x,h: mt[(mt.model==m)&(mt.speed==x)][h].iloc[0]
 bb=pd.DataFrame([dict(setting=f'{n}, {x} tok/s',advantage=g(m,x,'b300')/g(m,x,'b200')) for m,n,x in [('GLM-5.3-Flash','GLM-5.3-Flash',160),('GLM-5.3-Flash','GLM-5.3-Flash',200),('MiniMax-M3.1-Flash','MiniMax M3.1 Flash',100),('MiniMax-M3.1-Flash','MiniMax M3.1 Flash',200)]]); bb['breakeven']=10.09/bb.advantage; save('b200_floor',bb)
 hh=pd.DataFrame([dict(setting=f'{n}, {x} tok/s',b200_faster=g(m,x,'b200')/g(m,x,'h200')) for m,n,x in [('Qwen3.8-Flash-Next','Qwen3.8 Flash Next',50),('Qwen3.8-Flash-Next','Qwen3.8 Flash Next',100),('Qwen3.8-Flash-Next','Qwen3.8 Flash Next',150),('GLM-5.3-Flash','GLM-5.3-Flash',160),('GLM-5.3-Flash','GLM-5.3-Flash',200),('MiniMax-M3.1-Flash','MiniMax M3.1 Flash',100),('DeepSeek-V4.1-Flash','DeepSeek V4.1 Flash',150)]]); hh['breakeven_now']=spot['B200']/hh.b200_faster; hh['breakeven_dec27']=7.00/hh.b200_faster; save('h200_floor',hh); display(bb.round(2)); hh.round(2)""")
-md("""**H200.** It rents for about $5.48 on Ornn. Only Qwen3.8 Flash Next at slow speeds supports that. At a $7.00 B200 the tests support $0.34 to $4.58, and the $3.00 call sits near Qwen3.8 at 100 tokens per second. Silicon Data has the H200 at $3.75, so the size of the fall depends on the index.
+md("""**H200.** It rents for about $5.48 on Ornn. Only Qwen3.8 Flash Next at slow speeds supports that. At a $7.00 B200 the tests support $0.34 to $4.58, and the $3.00 parity reference sits near Qwen3.8 at 100 tokens per second. Silicon Data has the H200 at $3.75, so the size of the fall depends on the index.
 
-**H100.** On the newest models the B200 is 8x to 19x faster, which supports $0.37 to $0.90. The $1.92 call rests on Llama 3.3 70B and gpt-oss-120b, both older. Treat the risk as downward.
+**H100.** On the newest models the B200 is 8x to 19x faster, which supports $0.37 to $0.90. The $1.92 parity reference rests on Llama 3.3 70B and gpt-oss-120b, both older. Treat the risk as downward.
 
 **Cache offloading** helped the H200 by 37% on GLM-5.3-Flash at about 93 tokens per second (15,650 against 11,429 tokens per second per GPU), comparing 20 users with offload to 16 without.""")
 md("""### Falling rents are not the same as falling asset value
 Compute has three linked markets: hardware, rental and inference. This section tests the claim that a rent correction does not carry through one for one to the hardware.""")
 py("""tm=pd.read_csv('data/three_markets.csv'); tm['cushion']=1-tm.full_cost/tm.rent; save('three_markets',tm)
 wg=pd.read_csv('data/workload_gap.csv'); wg['advantage']=wg.b200_tok_s/wg.h100_tok_s; rr=spot['B200']/spot['H100']; wg['rent_ratio']=rr; wg['h100_cost_gap']=wg.advantage/rr; save('workload_gap',wg)
-rs=save('rent_vs_resale',pd.read_csv('data/rent_vs_resale.csv')); display(tm.round(2)); display(wg.round(2)); rs""")
+rs=pd.read_csv('data/rent_vs_resale.csv'); rs.loc[rs.period=='2027 forecast','rents']=f'H100 {calls.loc[calls.chip=="H100","model_change"].iloc[0]:+.0%} (revised conditional model)'; rs=save('rent_vs_resale',rs); display(tm.round(2)); display(wg.round(2)); rs""")
 md("""**Reading.**
 - Rents could fall by about half (GB300) to three quarters (B200) before they drop below the full cost of ownership.
 - The H100's disadvantage depends on the workload. The B200 is 3.0x faster on Llama 3.3 70B, which matches the rent ratio of about 3.0x, but 8x to 19x faster on newer flash models.
@@ -196,10 +196,10 @@ md("""**Reading.**
 **Limits.** Token revenue assumes half of benchmark throughput sold at OpenRouter's cheapest price, so it is a benchmark estimate and not realized revenue. The Llama benchmark dates from October 2025, and other published 70B tests put the B200 anywhere from about 2.5x to 5.8x faster. American Compute's own bands show H100 value falling quickly from 2027. A second life is supported for workloads, but not yet for resale prices.""")
 md("""### Which assumption matters most?
 Move one input to its low and high value and hold the rest at their modes.""")
-py("""K=dict(gw_2027='gw',base_gw='base',perf_per_gw='perf',base_demand='bd',efficiency='eff',usage_resp='resp',elasticity='el')
-L=dict(gw_2027='GW energized',base_gw='Existing AI capacity',perf_per_gw='Compute per new GW',base_demand='Base demand growth',efficiency='Efficiency gain',usage_resp='Usage response',elasticity='Price response')
+py("""K=dict(gw_2027='gw',ai_share='ai',base_gw='base',perf_per_gw='perf',base_demand='bd',efficiency='eff',usage_resp='resp',elasticity='el')
+L=dict(gw_2027='Ex-China IT additions',ai_share='AI share of additions',base_gw='Existing AI capacity',perf_per_gw='Compute per new GW',base_demand='Base demand growth',efficiency='Efficiency gain',usage_resp='Usage response',elasticity='Price response')
 tn=pd.DataFrame([dict(input=L[k],low_value=v.ASSUMPTIONS[k][0],high_value=v.ASSUMPTIONS[k][2],rent_at_low=v.central(**{a:v.ASSUMPTIONS[k][0]})['rent'],rent_at_high=v.central(**{a:v.ASSUMPTIONS[k][2]})['rent']) for k,a in K.items()]); tn['swing']=(tn.rent_at_high-tn.rent_at_low).abs(); tn=save('tornado',tn.sort_values('swing',ascending=False))
-fig,ax=plt.subplots(figsize=(8,3.8)); y=np.arange(len(tn))[::-1]; ax.barh(y,tn.rent_at_high-tn.rent_at_low,left=tn.rent_at_low,color='#257de0',height=.5); ax.set_yticks(y,tn.input); ax.axvline(v.central()['rent'],color='#191919',lw=1); ax.xaxis.set_major_formatter(pct(0)); ax.grid(axis='y',visible=False); ax.set_xlim(-.32,.6); ax.set_title('Rent change over 2027 as each input moves across its range'); src('Source: our model. Vertical line: base case.'); plt.tight_layout(); plt.savefig(FIG/'6_tornado.png',bbox_inches='tight'); plt.show(); tn.round(2)""")
+fig,ax=plt.subplots(figsize=(8,3.8)); y=np.arange(len(tn))[::-1]; ax.barh(y,tn.rent_at_high-tn.rent_at_low,left=tn.rent_at_low,color='#257de0',height=.5); ax.set_yticks(y,tn.input); ax.axvline(v.central()['rent'],color='#191919',lw=1); ax.xaxis.set_major_formatter(pct(0)); ax.grid(axis='y',visible=False); ax.set_xlim(min(-.35,tn[['rent_at_low','rent_at_high']].min().min()-.035),max(.55,tn[['rent_at_low','rent_at_high']].max().max()+.035)); ax.set_title('Rent change over 2027 as each input moves across its range'); src('Source: our model. Vertical line: base case.'); plt.tight_layout(); plt.savefig(FIG/'6_tornado.png',bbox_inches='tight'); plt.show(); tn.round(2)""")
 py("""ev=pd.read_csv('data/events_2027.csv').fillna(''); save('events',ev); ev[['date','event','status']]""")
 md("""## 5. What this can and cannot support
 **Supported**
