@@ -3,56 +3,64 @@
 "input": "Base demand growth",
 "low_value": 1.2,
 "high_value": 3.6,
-"rent_at_low": -0.259903,
-"rent_at_high": 0.539464,
-"swing": 0.799367
+"rent_at_low": -0.328288,
+"rent_at_high": 0.397216,
+"swing": 0.725505
 },
 {
 "input": "Usage response",
 "low_value": 0.6,
 "high_value": 1.8,
-"rent_at_low": -0.146958,
-"rent_at_high": 0.485233,
-"swing": 0.632191
+"rent_at_low": -0.225779,
+"rent_at_high": 0.347997,
+"swing": 0.573776
 },
 {
 "input": "Compute per new GW",
 "low_value": 1.2,
 "high_value": 2.5,
-"rent_at_low": 0.196362,
-"rent_at_high": -0.06763,
-"swing": 0.263992
-},
-{
-"input": "GW energized",
-"low_value": 14.0,
-"high_value": 28.0,
-"rent_at_low": 0.215277,
-"rent_at_high": -0.031112,
-"swing": 0.246389
-},
-{
-"input": "Price response",
-"low_value": 1.0,
-"high_value": 3.0,
-"rent_at_low": 0.11422,
-"rent_at_high": 0.036709,
-"swing": 0.077511
+"rent_at_low": 0.102901,
+"rent_at_high": -0.167856,
+"swing": 0.270757
 },
 {
 "input": "Existing AI capacity",
-"low_value": 32.0,
-"high_value": 38.0,
-"rent_at_low": 0.042131,
-"rent_at_high": 0.104313,
-"swing": 0.062182
+"low_value": 30.0,
+"high_value": 43.0,
+"rent_at_low": -0.081993,
+"rent_at_high": 0.051436,
+"swing": 0.133429
+},
+{
+"input": "AI share of additions",
+"low_value": 0.6,
+"high_value": 0.85,
+"rent_at_low": 0.032494,
+"rent_at_high": -0.096902,
+"swing": 0.129396
+},
+{
+"input": "Ex-China IT additions",
+"low_value": 35.0,
+"high_value": 42.0,
+"rent_at_low": 0.018401,
+"rent_at_high": -0.049288,
+"swing": 0.067689
 },
 {
 "input": "Efficiency gain",
 "low_value": 1.4,
 "high_value": 3.0,
-"rent_at_low": 0.049511,
-"rent_at_high": 0.104214,
-"swing": 0.054703
+"rent_at_low": -0.047464,
+"rent_at_high": 0.002184,
+"swing": 0.049648
+},
+{
+"input": "Price response",
+"low_value": 1.0,
+"high_value": 3.0,
+"rent_at_low": -0.036588,
+"rent_at_high": -0.012348,
+"swing": 0.02424
 }
 ]

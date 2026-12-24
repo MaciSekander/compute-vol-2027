@@ -1,19 +1,27 @@
 [
 {
 "input": "gw_2027",
-"low": 14.0,
-"mode": 21.0,
-"high": 28.0,
-"basis": "Sourced",
-"note": "US GW energized in 2027. Mode: SynMax ceiling in the low 20s. High: Goldman Sachs +28. Low: half of Goldman's"
+"low": 35.0,
+"mode": 39.3,
+"high": 42.0,
+"basis": "Judgment",
+"note": "Net data-center IT GW additions globally ex-China. SemiAnalysis 51.2 GW less 11.9 GW still planned = 39.3; house delivery range, not a measured forecast"
+},
+{
+"input": "ai_share",
+"low": 0.6,
+"mode": 0.7,
+"high": 0.85,
+"basis": "Judgment",
+"note": "Share of new data-center IT load serving AI; prior-year ex-China estimate 15.5/24.0 GW (Center for Technology & Statecraft); utilization and merchant availability not measured"
 },
 {
 "input": "base_gw",
-"low": 32.0,
+"low": 30.0,
 "mode": 35.0,
-"high": 38.0,
-"basis": "Estimated",
-"note": "US AI capacity at end-2026: 11 + 17 GW tracked for 2025-26, plus 4-10 GW assumed built before 2025"
+"high": 43.0,
+"basis": "Judgment",
+"note": "End-2026 ex-China installed AI IT GW proxy; 30.1 GW estimated AI IT additions in 2023\u201326, vs 42.8 GW shipment-implied additions (Center for Technology & Statecraft). Stock uncertain; 35 GW mode, not a census"
 },
 {
 "input": "perf_per_gw",
@@ -61,7 +69,7 @@
 "mode": 0.2,
 "high": 0.5,
 "basis": "Judgment",
-"note": "Share of each quarter's capacity that slips into the next"
+"note": "Share of quarterly deliveries deferred within the year; annual net additions held fixed"
 },
 {
 "input": "rubin_discount_H100",

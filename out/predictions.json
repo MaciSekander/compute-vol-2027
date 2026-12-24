@@ -1,22 +1,22 @@
 [
 {
 "claim": "H100 March average above $3.00",
-"model": 0.201415,
+"model": 0.21845,
 "market": 0.334387
 },
 {
 "claim": "H100 March average below $2.25",
-"model": 0.30658,
+"model": 0.284545,
 "market": 0.233401
 },
 {
 "claim": "B200 March average above $9.00",
-"model": 0.31321,
+"model": 0.32174,
 "market": 0.280041
 },
 {
 "claim": "B200 March average below $7.00",
-"model": 0.311415,
+"model": 0.30143,
 "market": 0.3011
 }
 ]

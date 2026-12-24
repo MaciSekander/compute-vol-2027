@@ -1,42 +1,42 @@
 [
 {
 "scenario": "Base case",
-"story": "Demand slightly outgrows a doubling of capacity",
+"story": "Compute demand grows slightly slower than effective supply",
 "tokens": 4.501449,
 "demand": 2.250724,
-"supply": 2.02,
-"rent": 0.074766
+"supply": 2.3362,
+"rent": -0.024543
 },
 {
 "scenario": "Power crunch",
-"story": "Demand strong, only 14 GW energized, buyers cannot wait",
+"story": "Demand strong, only 35 GW delivered, buyers cannot wait",
 "tokens": 6.001931,
 "demand": 3.000966,
-"supply": 1.68,
-"rent": 0.62166
+"supply": 2.19,
+"rent": 0.300212
 },
 {
 "scenario": "Supply wave",
-"story": "28 GW arrives as demand cools",
+"story": "42 GW arrives as demand cools",
 "tokens": 3.64403,
 "demand": 1.822015,
-"supply": 2.36,
-"rent": -0.158424
+"supply": 2.428,
+"rent": -0.174212
 },
 {
 "scenario": "Efficiency outruns usage",
 "story": "Compute per token falls 3x, usage responds weakly",
 "tokens": 4.531105,
 "demand": 1.510368,
-"supply": 2.02,
-"rent": -0.176201
+"supply": 2.3362,
+"rent": -0.252321
 },
 {
 "scenario": "Models plateau",
 "story": "Slower demand and slower efficiency gains",
 "tokens": 2.343104,
 "demand": 1.56207,
-"supply": 2.02,
-"rent": -0.157508
+"supply": 2.3362,
+"rent": -0.235354
 }
 ]

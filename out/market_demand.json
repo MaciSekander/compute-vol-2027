@@ -4,26 +4,26 @@
 "rent_now": 2.757644,
 "polymarket_dec27": 2.75,
 "change": -0.002772,
-"demand_low": 3.507834,
-"demand_mid": 4.875644,
-"demand_high": 7.646628
+"demand_low": 4.063704,
+"demand_mid": 5.652492,
+"demand_high": 8.8655
 },
 {
 "chip": "B200",
 "rent_now": 8.365249,
 "polymarket_dec27": 7.15,
 "change": -0.145273,
-"demand_low": 2.130777,
-"demand_mid": 2.648032,
-"demand_high": 3.484231
+"demand_low": 2.468471,
+"demand_mid": 3.070933,
+"demand_high": 4.052553
 },
 {
 "chip": "B300",
 "rent_now": 10.09,
 "polymarket_dec27": 10.09,
 "change": 0.0,
-"demand_low": 1.953134,
-"demand_mid": 2.256204,
-"demand_high": 2.637606
+"demand_low": 2.258734,
+"demand_mid": 2.616916,
+"demand_high": 3.071798
 }
 ]

@@ -128,5 +128,25 @@
 "unit": "thousand NVL72 racks",
 "source": "Nomura",
 "url": "https://wearethefrontier.org/world/2026/11/29/nvidia-rubin-supply-cut-ai-data-centers"
+},
+{
+"id": "house_2027_ex_china",
+"period": "2027",
+"low": 35.0,
+"base": 39.3,
+"high": 42.0,
+"unit": "GW net IT ex-China",
+"source": "House delivery scenario (SemiAnalysis less planned projects at central case)",
+"url": "https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027"
+},
+{
+"id": "ex_china_ai_2026",
+"period": "2026",
+"low": 9.9,
+"base": 15.5,
+"high": 20.5,
+"unit": "GW AI IT ex-China",
+"source": "Center for Technology & Statecraft",
+"url": "https://techstatecraft.org/compute/"
 }
 ]
