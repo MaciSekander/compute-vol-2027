@@ -11,56 +11,56 @@
 "input": "Usage response",
 "low_value": 0.6,
 "high_value": 1.8,
-"rent_at_low": -0.225779,
-"rent_at_high": 0.347997,
-"swing": 0.573776
+"rent_at_low": -0.062098,
+"rent_at_high": 0.632982,
+"swing": 0.69508
 },
 {
 "input": "Compute per new GW",
 "low_value": 1.2,
 "high_value": 2.5,
-"rent_at_low": 0.102901,
-"rent_at_high": -0.167856,
-"swing": 0.270757
-},
-{
-"input": "Existing AI capacity",
-"low_value": 30.0,
-"high_value": 43.0,
-"rent_at_low": -0.081993,
-"rent_at_high": 0.051436,
-"swing": 0.133429
-},
-{
-"input": "AI share of additions",
-"low_value": 0.6,
-"high_value": 0.85,
-"rent_at_low": 0.032494,
-"rent_at_high": -0.096902,
-"swing": 0.129396
-},
-{
-"input": "Ex-China IT additions",
-"low_value": 35.0,
-"high_value": 42.0,
-"rent_at_low": 0.018401,
-"rent_at_high": -0.049288,
-"swing": 0.067689
-},
-{
-"input": "Efficiency gain",
-"low_value": 1.4,
-"high_value": 3.0,
-"rent_at_low": -0.047464,
-"rent_at_high": 0.002184,
-"swing": 0.049648
+"rent_at_low": 0.336069,
+"rent_at_high": 0.00807,
+"swing": 0.327999
 },
 {
 "input": "Price response",
 "low_value": 1.0,
 "high_value": 3.0,
-"rent_at_low": -0.036588,
-"rent_at_high": -0.012348,
-"swing": 0.02424
+"rent_at_low": 0.28455,
+"rent_at_high": 0.087052,
+"swing": 0.197498
+},
+{
+"input": "Existing AI capacity",
+"low_value": 30.0,
+"high_value": 43.0,
+"rent_at_low": 0.112086,
+"rent_at_high": 0.273724,
+"swing": 0.161637
+},
+{
+"input": "AI share of additions",
+"low_value": 0.6,
+"high_value": 0.85,
+"rent_at_low": 0.250778,
+"rent_at_high": 0.094025,
+"swing": 0.156753
+},
+{
+"input": "Ex-China IT additions",
+"low_value": 35.0,
+"high_value": 42.0,
+"rent_at_low": 0.233705,
+"rent_at_high": 0.151706,
+"swing": 0.081999
+},
+{
+"input": "Efficiency gain",
+"low_value": 1.4,
+"high_value": 3.0,
+"rent_at_low": 0.153915,
+"rent_at_high": 0.21406,
+"swing": 0.060145
 }
 ]

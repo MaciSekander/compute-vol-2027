@@ -34,10 +34,10 @@
 {
 "input": "base_demand",
 "low": 1.2,
-"mode": 2.1,
+"mode": 2.8,
 "high": 3.6,
 "basis": "Judgment",
-"note": "2027 growth in compute demand before any efficiency effect, at constant rents"
+"note": "2027 growth in compute demand before efficiency rebound, at constant rents. Mode reflects house view of enterprise workflow integration, agents and test-time compute; existing downside/upside bounds retained"
 },
 {
 "input": "efficiency",

@@ -1,0 +1,12 @@
+[
+{
+"rent_low": -0.14663,
+"rent_median": 0.09875,
+"rent_high": 0.415043,
+"prob_demand_gt_supply": 0.69191,
+"central_rent": 0.181682,
+"central_demand": 3.000966,
+"central_supply": 2.3362,
+"central_tokens": 6.001931
+}
+]

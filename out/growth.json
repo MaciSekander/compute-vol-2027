@@ -1,9 +1,9 @@
 [
 {
 "item": "Compute demand growth, x",
-"low": 1.658533,
-"median": 2.544246,
-"high": 3.890691
+"low": 1.834871,
+"median": 2.833429,
+"high": 4.230283
 },
 {
 "item": "Capacity growth, x",
@@ -13,8 +13,8 @@
 },
 {
 "item": "Token growth, x",
-"low": 3.316311,
-"median": 5.32109,
-"high": 8.742656
+"low": 3.673499,
+"median": 5.909892,
+"high": 9.540472
 }
 ]

@@ -1,34 +1,46 @@
 [
 {
 "chip": "H100",
-"view": "Falls, held up by older, smaller models",
+"view": "Older-generation repricing; legacy workloads support demand",
 "rent_now": 2.757644,
-"model_change": -0.366526,
-"chance_lower": 0.82049,
+"model_change": -0.329102,
+"year_end_median": 1.850097,
+"change_q25": -0.518475,
+"change_q75": -0.06496,
+"chance_lower": 0.78974,
 "market_change": -0.002772
 },
 {
 "chip": "H200",
-"view": "Falls most: weak on three of four new models",
+"view": "Most exposed to modeled substitution",
 "rent_now": 5.48032,
-"model_change": -0.505378,
-"chance_lower": 0.827845,
+"model_change": -0.476086,
+"year_end_median": 2.871215,
+"change_q25": -0.683202,
+"change_q75": -0.137648,
+"chance_lower": 0.808185,
 "market_change": 0.009065
 },
 {
 "chip": "B200",
-"view": "Eases as B300 and Rubin capacity arrives",
+"view": "Broad demand support offsets some substitution pressure",
 "rent_now": 8.365249,
-"model_change": -0.235232,
-"chance_lower": 0.6788,
+"model_change": -0.190504,
+"year_end_median": 6.771638,
+"change_q25": -0.4523,
+"change_q75": 0.198774,
+"chance_lower": 0.643055,
 "market_change": -0.145273
 },
 {
 "chip": "B300",
-"view": "Holds up best",
+"view": "Frontier scarcity supports pricing",
 "rent_now": 10.09,
-"model_change": -0.016472,
-"chance_lower": 0.511525,
+"model_change": 0.041611,
+"year_end_median": 10.50986,
+"change_q25": -0.292294,
+"change_q75": 0.534709,
+"chance_lower": 0.470935,
 "market_change": 0.0
 }
 ]
