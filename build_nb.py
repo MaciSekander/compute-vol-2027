@@ -2,7 +2,7 @@ import nbformat as nbf
 nb=nbf.v4.new_notebook(); C=[]
 md=lambda s:C.append(nbf.v4.new_markdown_cell(s.strip())); py=lambda s:C.append(nbf.v4.new_code_cell(s.strip()))
 md("""# GPU rental market outlook for 2027
-**Market snapshot: 22 December 2026; revised supply assumptions: 24 December 2026.** Research, not trading advice.
+**Market snapshot: 22 December 2026; revised supply and demand assumptions: 24 December 2026.** Research, not trading advice.
 
 This notebook asks three questions:
 1. **How volatile are GPU rents now?** Measured on Ornn's transaction-based daily index.
@@ -88,7 +88,7 @@ md("""**Reading.** Every curve is below today's rent by December 2028. Through 2
 **What backwardation does and does not show.** It fits the view that new supply will bring rents down. It also fits scarcity today, where buyers pay extra for a GPU right now. A discount on aging chips and a risk premium would look the same. The curve alone cannot separate these.""")
 md("""## 3. What moves rents: demand against capacity
 ### Tokens are not compute
-Paid tokens on OpenRouter rose 52x in 2026, but cached input went from 28% to 85%. If a cached token costs little compute, the growth in compute-bearing tokens is much smaller.""")
+Paid tokens on OpenRouter rose 52x in 2026, while the cached share of paid input rose from 28% to 85%. The following input-only sensitivity assumes 52x input growth as a proxy for reported total paid-token growth; cost weights are assumptions, not measured GPU use.""")
 py("""cg=save('cached_growth',pd.DataFrame([dict(cached_cost=w,growth=v.cached_growth(w=w)) for w in [0,.05,.1,.2,.3]])); tok=pd.read_csv('data/tokens_weekly.csv'); save('tokens_weekly',tok); drv=pd.read_csv('data/token_price_drivers.csv'); save('price_drivers',drv)
 fig,ax=plt.subplots(1,2,figsize=(11,3.8)); ax[0].plot(pd.to_datetime(tok.week_start),tok.tokens_trillion,color='#257de0'); ax[0].set_title('OpenRouter tokens per week, trillions'); ax[0].set_ylim(0); ax[0].xaxis.set_major_formatter(mpl.dates.DateFormatter('%b'))
 ax[1].barh(drv.driver[::-1],drv.points_of_decline[::-1],color='#257de0',height=.55); ax[1].grid(axis='y',visible=False); ax[1].set_title('What cut the average token price 84%, in points')
@@ -98,7 +98,7 @@ md("""### Capacity: chips are outrunning places to plug them in
 The sources use different definitions (gross power, IT power, US, global), so they are shown side by side and not added together. The revised house view is 35–42 GW of net data-center IT additions globally excluding China, with 39.3 GW central (51.2 GW SemiAnalysis forecast less 11.9 GW still classified as planned, per [Data Center Frontier](https://www.datacenterfrontier.com/hyperscale/article/55415349/the-50-gigawatt-test-semianalysis-sees-a-historic-data-center-surge-in-2027)). Projects under construction may also slip; some planned projects may deliver. This is a delivery judgment, not a guaranteed outcome. The [Center for Technology & Statecraft](https://techstatecraft.org/compute/) estimates 30.1 GW of ex-China AI IT additions in 2023–26, including 15.5 GW in 2026; its shipment-based cross-check totals 42.8 GW. Neither is an installed-stock census. We assume 35 GW of installed AI IT load (30–43) and 70% AI share of new IT load (60–85%). Geographic scope reflects fragmented access to compute, including the [November 2026 BIS remote-access interim final rule](https://www.govinfo.gov/app/details/FR-2026-11-19/2026-23529); cross-border demand is not assumed to disappear. Annual additions are already delivery-adjusted, so quarterly slippage redistributes timing, not the annual total.""")
 py("""save('supply',sup); sup[['id','period','low','base','high','unit','source']]""")
 md("""### Assumptions
-Demand growth = base demand x efficiency^(usage response - 1). Efficiency **raises** compute demand only if usage response is above 1. That is the thesis "cheaper tokens mean more compute", written as something testable.
+Demand growth = base demand x efficiency^(usage response - 1). Efficiency **raises** compute demand relative to baseline only if usage response is above 1. House central assumption: 2.8x underlying demand, 2x efficiency and usage response 1.1 imply about 3x effective demand and 6x token-equivalent growth. Demand is measured at unchanged rental prices, not a forecast of realized GPU-hours. A higher baseline reflects the transition from AI assistants to embedded agents and enterprise workflows, plus test-time computation. [McKinsey's 2026 survey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) reported limited enterprise-wide scaling despite broad use; [Deloitte's August 2026 survey](https://www.deloitte.com/us/en/about/press-room/deloitte-survey-examines-ai-readiness-agentic-ai-success.html) similarly reports limited cross-functional multi-agent deployment. These surveys support a direction of travel, not a measured 3x demand forecast. Token equivalents simplify training, inference and workload mix; growth in installed supply does not equal growth in uncommitted merchant rentals.
 
 Rent change = (demand growth - capacity growth) / price response, in logs, plus a discount on older chips as Rubin arrives, plus market news sized by section 1.""")
 py("""A=pd.DataFrame([dict(input=k,low=a[0],mode=a[1],high=a[2],basis=a[3],note=a[4]) for k,a in v.ASSUMPTIONS.items()]+[dict(input=f'rubin_discount_{k}',low=a[0],mode=a[1],high=a[2],basis=v.WEDGE_BASIS[k],note='Log rent discount by end-2027 as newer chips arrive') for k,a in v.WEDGE.items()]
@@ -111,12 +111,13 @@ rise=np.log(3.08/1.96)                                              # Silicon Da
 el=v.tri(rng,v.ASSUMPTIONS['elasticity'],n); pf=v.tri(rng,v.ASSUMPTIONS['perf_per_gw'],n); b25=v.tri(rng,v.ASSUMPTIONS['base_gw'],n)-v.GW_2026_AI
 S26=1+pf*v.GW_2026_AI/b25; D26=S26*np.exp(rise*el); q=np.quantile(D26,[.1,.5,.9])
 back=save('backcast',pd.DataFrame([dict(item='Implied 2026 growth in compute demand',low=q[0],mid=q[1],high=q[2])])); back.round(1)""")
-md("""The implied historical demand growth is shown above, using estimated ex-China AI IT additions and a judgmental installed base. For scale, Google's model-API tokens grew by more than 4x over the year, and OpenRouter's uncached input by about 11x. **This is a consistency check, not a test**: the price response is assumed.""")
+md("""The implied historical demand growth is shown above, using estimated ex-China AI IT additions and a judgmental installed base. For scale, Google's model-API tokens grew by more than 4x over the year, and OpenRouter's illustrative uncached-input equivalent by about 11x (assuming 52x input growth). **This is a consistency check, not a test**: the price response is assumed.""")
 py("""s=sig[(sig.provider=='Ornn')&(sig.horizon_days==21)].set_index('chip').vol
 SIG={'H100':s['H100'],'H200':s['H200'],'B200':s['B200'],'B300':s['B200']}      # B300: no free index history, so the B200 stands in
-p,dD,dS,res=v.simulate(SIG); D=np.exp(dD.sum(1)); S=np.exp(dS.sum(1)); T=D*p['efficiency']
+p,dD,dS,res=v.simulate(SIG); D=np.exp(dD.sum(1)); S=np.exp(dS.sum(1)); T=D*p['efficiency']; R=np.exp((dD-dS).sum(1)/p['elasticity'])-1
+q=np.quantile(R,[.1,.5,.9]); save('market_outlook',pd.DataFrame([dict(rent_low=q[0],rent_median=q[1],rent_high=q[2],prob_demand_gt_supply=float((D>S).mean()),central_rent=v.central()['rent'],central_demand=v.central()['demand'],central_supply=v.central()['supply'],central_tokens=v.central()['tokens'])]))
 summ=pd.DataFrame({'10%':np.quantile(np.c_[D,S,T],.1,axis=0),'median':np.median(np.c_[D,S,T],axis=0),'90%':np.quantile(np.c_[D,S,T],.9,axis=0)},index=['Compute demand growth, x','Capacity growth, x','Token growth, x']); save('growth',summ.reset_index(names='item').rename(columns={'10%':'low','90%':'high'})); summ.round(2)""")
-md("""**The break-even is the number to remember.** Compute demand must grow at the same rate as effective capacity to keep broad rents steady. At a twofold reduction in compute per token, token growth must be twice the capacity multiple.""")
+md("""**The break-even is the number to remember.** Compute demand must grow at the same rate as effective capacity to keep broad rents steady. At a twofold reduction in compute per token, token-equivalent growth must be twice the capacity multiple. The house central demand of approximately 3x outpaces 2.34x supply; the simulation separately shows uncertainty around these assumptions.""")
 py("""g=np.array([35,37,39.3,41,42]); d=np.array([1.5,2.0,2.5,3.0,3.5,4.0])
 heat=save('heat',pd.DataFrame([dict(gw=a,demand=b,rent_change=float(np.exp(np.log(b/v.central(gw=a)['supply'])/v.ASSUMPTIONS['elasticity'][1])-1)) for a in g for b in d]))
 H=heat.pivot(index='demand',columns='gw',values='rent_change').sort_index(ascending=False); cm=mpl.colors.LinearSegmentedColormap.from_list('d',['#d9534f','#f0efec','#257de0'])
@@ -124,10 +125,10 @@ fig,ax=plt.subplots(figsize=(7.5,4)); ax.imshow(H,cmap=cm,vmin=-.8,vmax=.8,aspec
 for i in range(6):
     for j in range(5): ax.text(j,i,f'{H.iloc[i,j]:+.0%}',ha='center',va='center')
 ax.set_title('Rent change over 2027, before the discount on older chips'); src('Source: our model, central price response 1.5.'); plt.tight_layout(); plt.savefig(FIG/'4_heat.png',bbox_inches='tight'); plt.show()""")
-py("""SC=[('Base case','Compute demand grows slightly slower than effective supply',dict()),
-('Power crunch','Demand strong, only 35 GW delivered, buyers cannot wait',dict(gw=35,bd=2.8,el=1.2)),
+py("""SC=[('Base case','Enterprise and agentic usage outpaces effective supply',dict()),
+('Power crunch','Same strong central demand, only 35 GW delivered, weaker price response',dict(gw=35,bd=2.8,el=1.2)),
 ('Supply wave','42 GW arrives as demand cools',dict(gw=42,bd=1.7)),
-('Efficiency outruns usage','Compute per token falls 3x, usage responds weakly',dict(eff=3.0,resp=.7)),
+('Efficiency outruns usage','Compute per token falls 3x; token usage responds weakly',dict(eff=3.0,resp=.7)),
 ('Models plateau','Slower demand and slower efficiency gains',dict(bd=1.5,eff=1.5))]
 sc=save('scenarios',pd.DataFrame([dict(scenario=a,story=b,**v.central(**k)) for a,b,k in SC])); sc.style.format({'tokens':'{:.1f}x','demand':'{:.2f}x','supply':'{:.2f}x','rent':'{:+.0%}'})""")
 md("""## 4. Conditional rental price scenarios
@@ -154,17 +155,17 @@ for c in ['H100','B200','B300']:
     e=imp[(imp.chip==c)&(imp.month=='2027-12')].expected.iloc[0]; w=v.tri_ppf(p0['wedge_u'],v.WEDGE[c]); q=np.quantile(np.exp(lnS+p0['elasticity']*(np.log(e/spot[c])-w)),[.1,.5,.9])
     rows.append(dict(chip=c,rent_now=spot[c],polymarket_dec27=e,change=e/spot[c]-1,demand_low=q[0],demand_mid=q[1],demand_high=q[2]))
 md_=save('market_demand',pd.DataFrame(rows)); md_.round(2)""")
-md("""**Reading.** Read this against the house calls. The H100 and B200 discounts used here are now large, so today's Polymarket prices would need compute demand to grow several times over to hold. **Both calls therefore sit well below the market.** Later months trade thinly.""")
+md("""**Reading.** Read this against the house calls. The H100 and B200 discounts used here are now large, so today's Polymarket prices would need compute demand to grow several times over to hold. The H100 and H200 model remain below the December market quotes, conditional on our assumed generation discounts. Other chips may track the market more closely or exceed it. Later months trade thinly.""")
 md("""### House view: a correction inside a boom
 The view set out in *The Correction and the Boom*: older chips lose their scarcity premium as capacity lands, while token demand keeps compounding. Two pieces of evidence follow. First, rents against the level at which each chip's cost per token matches the B300 (from the Compute Economics Rating, 24 October 2026). Second, the model's end-2027 result by chip.""")
 py("""sp=save('scarcity',pd.DataFrame([('H100',2.88,1.20),('H200',3.48,2.90),('B200',6.45,3.57),('B300',7.53,7.53)],columns=['chip','market_rent','parity_rent']).assign(premium=lambda d:d.market_rent/d.parity_rent))
-VIEW={'H100':'Falls, held up by older, smaller models','H200':'Falls most: weak on three of four new models','B200':'Eases as B300 and Rubin capacity arrives','B300':'Holds up best'}
+VIEW={'H100':'Older-generation repricing; legacy workloads support demand','H200':'Most exposed to modeled substitution','B200':'Broad demand support offsets some substitution pressure','B300':'Frontier scarcity supports pricing'}
 st={'H200':float(np.exp(v.logp(px,'H200')[-14:].mean())),**spot}; rows=[]
 for c in v.CHIPS:
-    t=res[c]['total'].sum(1); rows.append(dict(chip=c,view=VIEW[c],rent_now=st[c],model_change=float(np.exp(np.median(t))-1),chance_lower=float((t<0).mean()),market_change=float(imp[(imp.chip==c)&(imp.month=='2027-12')].expected.iloc[0]/st[c]-1)))
+    t=res[c]['total'].sum(1); rows.append(dict(chip=c,view=VIEW[c],rent_now=st[c],model_change=float(np.exp(np.median(t))-1),year_end_median=float(st[c]*np.exp(np.median(t))),change_q25=float(np.exp(np.quantile(t,.25))-1),change_q75=float(np.exp(np.quantile(t,.75))-1),chance_lower=float((t<0).mean()),market_change=float(imp[(imp.chip==c)&(imp.month=='2027-12')].expected.iloc[0]/st[c]-1)))
 save('anchors',pd.DataFrame([dict(item='Token growth needed each year to 2030, x',value=3.4),dict(item='Token growth needed in 2027, x',value=float(np.median(S)*2.0))]))
 calls=save('calls',pd.DataFrame(rows)); calls.style.format({'rent_now':'${:.2f}','model_change':'{:+.0%}','chance_lower':'{:.0%}','market_change':'{:+.0%}'})""")
-md("""**Reading.** The generation discounts are **house assumptions**, not something the model discovered. The original $7 B200, $3 H200 and $1.92 H100 benchmarks anchor the workload-parity scenarios; the revised conditional model medians above include the new market-wide supply assumptions. The B300 row rests on judgment.""")
+md("""**Reading.** The generation discounts are **house assumptions**, not something the model discovered. The original $7 B200, $3 H200 and $1.92 H100 benchmarks anchor the workload-parity scenarios; the revised conditional model medians above include the new market-wide supply assumptions. The B300 row rests on judgment and uses B200 historical volatility as a proxy because no comparable free B300 history is available. Wide conditional ranges are not an independently calibrated volatility forecast.""")
 py("""ix=v.ix_load(); mt=v.ix_matched(ix); save('ix_matched',mt); mt.assign(b200_vs_h100=mt.b200/mt.h100,b200_vs_h200=mt.b200/mt.h200,h200_vs_h100=mt.h200/mt.h100,b300_vs_b200=mt.b300/mt.b200).round(2)""")
 md("""**How to read this.** Blank cells are speeds a chip was not tested at, so no ratio is given. Not every ratio is clean:
 - **GLM-5.3-Flash** is the best comparison: same engine and precision, all four chips run in the same week. The B200 was only tested above 156 tokens per second.

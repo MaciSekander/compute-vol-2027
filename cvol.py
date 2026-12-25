@@ -11,7 +11,7 @@ ASSUMPTIONS = {
  "ai_share":     (0.60,0.70,0.85,"Judgment","Share of new data-center IT load serving AI; prior-year ex-China estimate 15.5/24.0 GW (Center for Technology & Statecraft); utilization and merchant availability not measured"),
  "base_gw":     (30, 35, 43, "Judgment","End-2026 ex-China installed AI IT GW proxy; 30.1 GW estimated AI IT additions in 2023–26, vs 42.8 GW shipment-implied additions (Center for Technology & Statecraft). Stock uncertain; 35 GW mode, not a census"),
  "perf_per_gw": (1.2,1.7,2.5,"Judgment", "Rentable compute per GW of 2027 additions relative to the installed fleet"),
- "base_demand": (1.2,2.1,3.6,"Judgment", "2027 growth in compute demand before any efficiency effect, at constant rents"),
+ "base_demand": (1.2,2.8,3.6,"Judgment", "2027 growth in compute demand before efficiency rebound, at constant rents. Mode reflects house view of enterprise workflow integration, agents and test-time compute; existing downside/upside bounds retained"),
  "efficiency":  (1.4,2.0,3.0,"Estimated","2027 fall in compute per token (caching, architecture, software). Mode: project roadmap, 2x a year"),
  "usage_resp":  (0.6,1.1,1.8,"Judgment", "Usage response: % more tokens for each 1% fall in cost per token. Above 1, efficiency raises compute demand"),
  "elasticity":  (1.0,1.5,3.0,"Judgment", "Combined demand and supply response to rents. Lower means larger price moves"),
